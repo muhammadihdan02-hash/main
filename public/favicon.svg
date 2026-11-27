@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="12" y1="12" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="50%" stop-color="#3b2896"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="topGlow" x1="12" y1="12" x2="116" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="fgGrad" x1="24" y1="24" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Square Base -->
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#bgGrad)" stroke="#e0e7ff" stroke-width="5"/>
+  <rect x="9" y="9" width="110" height="110" rx="23" fill="url(#topGlow)" fill-opacity="0.25"/>
+
+  <!-- Outer Circular Ring (broken for arrow & checkmark) -->
+  <path d="M27 65 A37 37 0 0 1 82 32" stroke="url(#fgGrad)" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M97 50 A37 37 0 1 1 31 82" stroke="url(#fgGrad)" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- 3 Ascending Bar Chart Bars -->
+  <rect x="42" y="52" width="8" height="16" rx="2.5" fill="url(#fgGrad)"/>
+  <rect x="54" y="42" width="8" height="22" rx="2.5" fill="url(#fgGrad)"/>
+  <rect x="66" y="34" width="8" height="20" rx="2.5" fill="url(#fgGrad)"/>
+
+  <!-- Checkmark into Upward Arrow -->
+  <path d="M28 73 L43 86 L90 36" stroke="url(#fgGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M77 29 L98 25 L94 46 Z" fill="url(#fgGrad)"/>
+
+  <!-- Clock Hand & Dial Dots -->
+  <path d="M64 78 L78 65" stroke="url(#fgGrad)" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="64" cy="78" r="2.8" fill="url(#fgGrad)"/>
+  <circle cx="84" cy="67" r="2" fill="url(#fgGrad)"/>
+  <circle cx="87" cy="76" r="2" fill="url(#fgGrad)"/>
+  <circle cx="84" cy="85" r="2" fill="url(#fgGrad)"/>
+  <circle cx="77" cy="92" r="2" fill="url(#fgGrad)"/>
+  <circle cx="68" cy="94" r="2" fill="url(#fgGrad)"/>
+  <circle cx="59" cy="91" r="2" fill="url(#fgGrad)"/>
+</svg>
