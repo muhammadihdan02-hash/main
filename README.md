@@ -2,9 +2,9 @@
 
 **Tetap fokus dan atur harimu dengan lebih rapi.**
 
-Daily Task Manager adalah aplikasi web ringan yang dirancang untuk membantu pengguna mencatat, melacak, dan menyelesaikan tugas harian dalam satu ruang kerja yang bersih.
+Daily Task Manager adalah aplikasi web produktivitas yang dirancang untuk membantu pengguna mencatat, mengelompokkan, menjadwalkan, dan memantau tugas harian dalam satu ruang kerja yang bersih.
 
-Mulai dari menambahkan daftar tugas baru, memfilter berdasarkan status, hingga memantau progres secara real-time, Daily Task Manager menyediakan tampilan bebas gangguan agar tetap produktif tanpa perlu akun atau database eksternal.
+Dengan 8 halaman terstruktur—mulai dari Dashboard ringkas, Kalender deadline, Kategori warna, hingga Statistik perkembangan dan Pengaturan tema—Daily Task Manager menghadirkan pengalaman manajemen tugas yang lengkap tanpa perlu akun atau database eksternal.
 
 > **Status:** Aktif / Fungsional
 
@@ -12,21 +12,22 @@ Mulai dari menambahkan daftar tugas baru, memfilter berdasarkan status, hingga m
 
 Mengelola tanggung jawab harian sering kali terasa merepotkan ketika catatan tersebar di berbagai tempat atau aplikasi yang terlalu kompleks.
 
-Daily Task Manager hadir untuk menyederhanakan pengelolaan tugas ke dalam ruang kerja berbasis browser yang cepat. Seluruh data tersimpan otomatis di `localStorage`, sehingga daftar tugas tetap terjaga setiap kali halaman dibuka kembali.
+Daily Task Manager hadir untuk menyederhanakan pengelolaan tugas ke dalam ruang kerja berbasis browser yang cepat. Seluruh data tugas, kategori, dan preferensi tersimpan otomatis di `localStorage`, sehingga tetap terjaga setiap kali halaman dibuka kembali.
 
-Tujuannya adalah membuat perencanaan harian menjadi sederhana, responsif, dan praktis.
+Tujuannya adalah membuat perencanaan harian menjadi terstruktur, responsif, dan praktis.
 
 ## Fitur
 
-Fitur yang sudah tersedia meliputi:
+Aplikasi ini terdiri dari **8 halaman utama** yang saling terhubung melalui sidebar navigasi dan kolom pencarian cepat:
 
-- **Tambah Tugas** — Tambahkan tugas baru dengan cepat melalui form input dengan menekan tombol **Tambah** atau tombol Enter, lengkap dengan pemangkasan spasi kosong otomatis.
-- **Tandai Selesai** — Ubah status tugas menjadi selesai atau aktif menggunakan checkbox melingkar kustom dengan efek coret dan redup.
-- **Hapus Tugas & Hapus Selesai** — Hapus tugas satu per satu atau bersihkan seluruh tugas yang sudah selesai sekaligus (**Hapus selesai**).
-- **Filter Status** — Pindah tampilan antara **Semua**, **Aktif**, dan **Selesai**, lengkap dengan pesan kondisi kosong yang kontekstual.
-- **Statistik Tugas Real-Time** — Lihat ringkasan jumlah tugas **Total**, **Aktif**, dan **Selesai** secara langsung.
-- **Penyimpanan Lokal Otomatis** — Menyimpan dan memuat ulang daftar tugas secara otomatis di browser menggunakan `localStorage` (`daily-tasks`).
-- **Animasi Halus** — Animasi masuk yang lembut saat tugas ditambahkan serta transisi interaktif saat hover dan klik.
+- **Dashboard** — Ringkasan tugas hari ini dan besok, sapaan personal, statistik cepat, serta aksi **Selesaikan Hari Ini** dan **+ Tambah tugas baru**.
+- **Semua Tugas** — Melihat seluruh tugas dengan fitur pencarian, filter status (**Semua** / **Aktif** / **Selesai**), filter kategori, filter prioritas, serta edit tugas.
+- **Tambah Tugas** — Form lengkap untuk membuat tugas baru dengan judul, catatan, tanggal deadline, waktu/sesi, kategori, dan tingkat prioritas (**Tinggi**, **Sedang**, **Rendah**).
+- **Kalender** — Kalender bulanan interaktif untuk memantau deadline per tanggal beserta daftar tugas yang melewati deadline.
+- **Tugas Selesai** — Arsip khusus tugas yang telah diselesaikan, lengkap dengan opsi mengembalikan status atau menghapus semua tugas selesai sekaligus.
+- **Kategori** — Mengelompokkan tugas ke dalam kategori bertitik warna (seperti *Personal*, *Kerja*, *Kuliah*, *Proyek*), membuat kategori baru, atau menghapus kategori.
+- **Statistik** — Grafik progres tingkat penyelesaian tugas, ringkasan jumlah tugas, serta breakdown berdasarkan kategori dan prioritas.
+- **Pengaturan** — Mengatur tema (**Mode Terang** / **Mode Gelap**), nama pengguna, preferensi tampilan Dashboard, dan reset data ke kondisi awal.
 
 ## Tech Stack
 
@@ -38,17 +39,17 @@ Fitur yang sudah tersedia meliputi:
 
 ### Tooling & Penyimpanan
 - ESLint 10
-- Browser `localStorage` API
+- Browser `localStorage` API (`daily-tasks`, `daily-task-categories`, `daily-task-settings`)
 
 ## Arah Desain
 
 Daily Task Manager mengusung konsep visual yang terinspirasi dari:
 
-- Dark Slate Minimalism
-- Antarmuka Produktivitas Modern
-- Desain Utilitas yang Bersih
+- Antarmuka Produktivitas SaaS Modern
+- Workspace Minimalis dengan Sidebar Navigasi
+- Dukungan Dual-Theme (Terang & Gelap)
 
-Tampilan menggunakan palet warna dark slate (`#0f172a`, `#1e293b`, `#334155`), tipografi system sans-serif yang bersih, serta aksen sky-blue (`#38bdf8`), emerald (`#34d399`), dan coral (`#f87171`) agar pengguna tetap fokus pada daftar tugasnya.
+Pada **Mode Terang**, tampilan menggunakan latar bersih (`#f8fafc`, `#ffffff`, `#f4f5f7`) dengan aksen biru (`#1d4ed8`) dan badge kategori berwarna. Pada **Mode Gelap**, aplikasi beralih ke palet dark slate (`#0f172a`, `#1e293b`, `#334155`) dengan aksen `#3b82f6` yang nyaman di mata.
 
 ## Memulai
 
@@ -99,9 +100,20 @@ public/
 └── icons.svg
 src/
 ├── assets/
-├── component/
-│   ├── TaskInput.jsx
-│   └── TaskItem.jsx
+├── components/
+│   ├── Sidebar.jsx
+│   └── TaskRow.jsx
+├── data/
+│   └── initialData.js
+├── pages/
+│   ├── DashboardPage.jsx
+│   ├── AllTasksPage.jsx
+│   ├── AddTaskPage.jsx
+│   ├── CalendarPage.jsx
+│   ├── CompletedTasksPage.jsx
+│   ├── CategoriesPage.jsx
+│   ├── StatisticsPage.jsx
+│   └── SettingsPage.jsx
 ├── App.jsx
 ├── App.css
 ├── index.css
@@ -111,24 +123,24 @@ src/
 ## Roadmap
 
 - [x] Setup awal project dengan React + Vite + Tailwind CSS v4
-- [x] Tambah dan hapus tugas
-- [x] Toggle status selesai pada tugas
-- [x] Statistik tugas real-time (Total, Aktif, Selesai)
-- [x] Filter status (Semua, Aktif, Selesai) dan hapus tugas selesai sekaligus
+- [x] 8 halaman navigasi lengkap (Dashboard, Semua Tugas, Tambah Tugas, Kalender, Tugas Selesai, Kategori, Statistik, Pengaturan)
+- [x] Edit tugas secara langsung
+- [x] Prioritas tugas, catatan, dan tenggat waktu
+- [x] Pengelompokan kategori dengan warna kustom
+- [x] Pilihan tema Terang / Gelap
 - [x] Penyimpanan otomatis dengan `localStorage`
-- [ ] Edit teks tugas secara langsung
-- [ ] Prioritas tugas & tenggat waktu
-- [ ] Pilihan tema terang / gelap
+- [ ] Ekspor & impor data tugas (JSON / CSV)
+- [ ] Notifikasi pengingat deadline
 
 ## Tujuan Project
 
 Daily Task Manager dikembangkan sebagai project aplikasi web frontend dengan fokus pada:
 
-- Arsitektur React berbasis komponen
+- Arsitektur React berbasis komponen dan halaman
 - Pengelolaan state menggunakan React hooks (`useState`, `useEffect`)
-- Styling utility-first dengan Tailwind CSS v4
+- Styling utility-first dengan Tailwind CSS v4 dan CSS variables untuk tema
 - Penyimpanan data sisi klien menggunakan `localStorage`
-- Desain antarmuka yang bersih dan responsif
+- Desain antarmuka yang bersih, terstruktur, dan responsif
 
 ## Pembuat
 
